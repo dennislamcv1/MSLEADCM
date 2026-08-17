@@ -1,0 +1,110 @@
+================================================================================
+STEP 4 — SECTION 4: PILOT EVALUATION MEMO
+Submission Prompt 4
+Northbridge Solutions — Operations & Client Services (n=75, 10 managers)
+================================================================================
+
+TO:    Dana Reyes, VP of Operations
+FROM:  HR Business Partner, Operations & Client Services
+DATE:  16 August 2026
+RE:    No-Meeting Friday Pilot — Evaluation and Recommendation
+
+
+--------------------------------------------------------------------------------
+4A. PRE/POST DELTA CALCULATIONS  (Tab 3, Pilot_Pre_Post — pilot group n=32)
+--------------------------------------------------------------------------------
+
+  Metric                                  Pre-Pilot   Post-Pilot  Delta                 % Change  Direction
+  --------------------------------------------------------------------------------------------------------
+  Weekly focus hours (avg./person)        10.8 hrs    14.3 hrs    +3.5 hrs              +32.4%    ↑
+  Friday meeting hours (avg./person)      3.2 hrs     0.6 hrs     -2.6 hrs              -81.2%    ↓
+  After-hours work (% of pilot group)     31%         18%         -13 percentage points -41.9%    ↓
+  Collaboration hours after 6 PM (avg.)   4.1 hrs     2.4 hrs     -1.7 hrs              -41.5%    ↓
+  Weekly wellbeing pulse score (0–100)    61          74          +13 points            +21.3%    ↑
+
+  Delta = Post minus Pre.  % Change = (Delta / Pre) x 100.
+  Rows 1-3 are the three required metrics; rows 4-5 are additional metrics
+  included because they test whether the focus-time gain was genuine.
+
+
+--------------------------------------------------------------------------------
+4B. COMPLIANCE NOTE
+--------------------------------------------------------------------------------
+
+Friday meeting hours in the pilot group fell from 3.2 hours per person to 0.6 hours — a reduction of 2.6 hours, or 81% — and now sit well below the 2.0-hour level that Viva Insights treats as elevated for a single day. On any reasonable standard this represents strong compliance: the guideline asked participants to clear their Fridays, and four-fifths of the previous Friday meeting load disappeared. The residual 0.6 hours amounts to roughly 36 minutes per person per Friday, a level consistent with genuine exceptions such as client escalations and cross-team commitments rather than systematic non-compliance, though it should be monitored so that the exception does not gradually become the norm.
+
+
+--------------------------------------------------------------------------------
+4C. INTERPRETATION PARAGRAPH
+--------------------------------------------------------------------------------
+
+Clearing Fridays gave people back their concentration, and they used it during the working day rather than after it. The group removed about two and a half hours of Friday meetings per person, but gained three and a half hours of uninterrupted working time each week — more time back than was actually freed up. That happens because a meeting dropped into the middle of a morning does not only cost its own length; it breaks the hours around it into fragments too short to do demanding work in, so removing it recovers those fragments as well. At the same time, the share of people working outside normal hours fell from about three in ten to under two in ten, and evening work dropped from just over four hours a week to under two and a half. In other words, people did not buy their extra focus time by working later — they worked less in the evenings and got more done during the day. Their own reported wellbeing rose in step, from 61 to 74 on a 100-point scale.
+
+
+--------------------------------------------------------------------------------
+4D. RECOMMENDATION
+--------------------------------------------------------------------------------
+
+Recommendation:  **Scale**  /  Modify  /  Discontinue
+
+Rationale:
+The decisive evidence is that the two directions of benefit moved together: weekly focus hours rose by 3.5 hours per person (10.8 to 14.3, +32%) while after-hours work fell from 31% to 18% of the group (−42%) and collaboration after 6 PM fell from 4.1 to 2.4 hours (−41%). That combination rules out the most plausible competing explanation for the focus gain — that people simply worked longer hours — because the additional concentration was produced inside the working day while time worked outside it went down. Compliance was strong enough to attribute the result to the intervention rather than to chance, with Friday meeting hours down 81% from 3.2 to 0.6 hours, and self-reported wellbeing rose 13 points from 61 to 74. Two conditions attach to this recommendation. First, wellbeing at 74 has not yet reached the 75 mark that Viva Insights treats as the healthy range, so the pilot has moved the group out of at-risk territory but not yet into healthy; second, the pilot covered 32 of 75 employees, so the department-wide effect should be verified at the 90-day mark rather than assumed.
+
+
+--------------------------------------------------------------------------------
+4E. 30/60/90-DAY ROLLOUT OUTLINE
+--------------------------------------------------------------------------------
+
+Day 1-30 (Foundation):
+Dana Reyes communicates the decision and the pilot results at the department all-hands in week 1, framing No-Meeting Friday as protected capacity rather than a benefit, so that managers do not treat participation as discretionary. All 10 managers are briefed in week 2, and each publishes their team's Friday protocol alongside the client-escalation rota already established under the Section 1 Protected Evenings intervention — the two initiatives deliberately share the same escalation infrastructure, because both depend on one named person absorbing genuine client demand so the rest of the team does not have to. Calendar changes complete by day 21: every recurring Friday meeting is audited and either moved or cancelled, a department-wide No-Meeting Friday overlay is applied in Outlook and Teams, and a booking rule flags any new Friday invitation for manager approval. Account leads notify key clients of the Friday response protocol in week 3, so the rota is expected rather than discovered mid-escalation. A baseline Viva Insights pull is taken for the 43 employees not in the pilot, giving the expansion group a true starting point. Owner: HR Business Partner; sponsor: Dana Reyes, VP of Operations.
+
+Day 31-60 (Expansion):
+The initiative extends to the remaining 43 employees, bringing all 75 in the department into scope. Compliance is monitored weekly using the Viva Insights Friday meeting hours metric, reported by manager-led cluster at the minimum group size of 10 or more, against a target of below 1.0 hour per person per Friday within 30 days of each team's start date — a deliberately looser bar than the pilot's 0.6 hours, to allow for teams carrying heavier client commitments. The same five metrics used in the pilot are collected throughout: Friday meeting hours, weekly focus hours, after-hours work percentage, collaboration hours after 6 PM, and the weekly wellbeing pulse — so the expansion group can be compared with the pilot cohort like for like. Any cluster recording more than 1.5 hours of Friday meetings for two consecutive weeks triggers an HR Business Partner conversation with that manager under the Section 2 escalation process. A mid-point check at day 45 reports early compliance and any emerging exceptions to Dana Reyes.
+
+Day 61-90 (Evaluation & Standardization):
+A full pre/post evaluation is run across all 75 employees on the same five metrics, and the expansion cohort's results are compared against the original pilot cohort to test whether the effect replicates at scale rather than assuming that it does. The HR Business Partner produces the analysis, Dana Reyes owns the adoption decision, and the Director of Operations and all 10 managers provide operational input. Department-wide permanent adoption requires four criteria to be met: Friday meeting hours below 1.0 hour per person; weekly focus hours above 12, clearing the concerning threshold the department breached at 11.1; collaboration hours after 6 PM below 3.0; and the wellbeing pulse at or above 75. The response is calibrated to which criteria fail rather than treated as pass or fail overall. If the meeting and focus criteria are met but the evening-work and wellbeing criteria are not, the conclusion is that No-Meeting Friday alone is insufficient and the Protected Evenings intervention carries the remaining load — modify, not abandon. If Friday meeting hours drift back above 1.5 hours, the failure is compliance rather than concept, and the response is reinforcement rather than withdrawal. On full adoption, the protocol is written into onboarding, manager training, and the monthly manager summary defined in Section 2.
+
+
+--------------------------------------------------------------------------------
+SUPPORTING ANALYSIS — WHY THE FOCUS-TIME GAIN IS CREDIBLE
+--------------------------------------------------------------------------------
+
+  1. MORE TIME RETURNED THAN WAS FREED
+     Friday meeting hours removed ............ 2.6 hrs/person/week
+     Weekly focus hours gained ............... 3.5 hrs/person/week
+     Ratio ................................... 1.35 hrs of focus per hour of
+                                               meeting removed
+
+     Tab 4 defines focus time as uninterrupted blocks of 2+ hours. A meeting
+     placed mid-morning costs more than its own duration because it fragments
+     the surrounding hours below the 2-hour threshold. Clearing Friday recovers
+     those fragments as well, which is why the gain exceeds the time freed.
+
+  2. THE GAIN CAME FROM INSIDE THE WORKING DAY, NOT FROM EXTENDING IT
+     If focus hours had risen while after-hours work also rose, the pilot would
+     simply have shifted effort later. Instead both after-hours measures FELL:
+         After-hours work ......... 31%  ->  18%   (-42%)
+         Collab. after 6 PM ....... 4.1  ->  2.4   (-41%)
+     This rules out the main competing explanation for the focus-time result.
+
+  3. THRESHOLD POSITIONS AFTER THE PILOT  (Tab 4 benchmarks)
+     Weekly focus hours ....... 14.3  vs  <12 concerning ......... CLEARED
+     Friday meeting hours ......  0.6  vs  >2 elevated ........... CLEARED
+     Collab. after 6 PM ........  2.4  vs  >3 burnout signal ..... CLEARED
+     Wellbeing pulse ...........   74  vs  >75 healthy range ..... NOT YET MET
+                                        (61 pre was <65 = at-risk)
+
+     The pilot moved the group out of at-risk but not yet into the healthy
+     range. This is why the recommendation to Scale carries conditions rather
+     than being unqualified.
+
+  4. SCOPE LIMIT
+     Pilot covered 32 of 75 employees (42.7%). The department-wide effect is
+     to be verified at the 90-day evaluation, not assumed from this result.
+
+================================================================================
+END OF STEP 4
+Data source: Engagement_Data_Pack.xlsx, Tab 3 (Pilot_Pre_Post),
+Tab 4 (Query_Reference).
+All data is synthetic and created for instructional purposes only.
+================================================================================

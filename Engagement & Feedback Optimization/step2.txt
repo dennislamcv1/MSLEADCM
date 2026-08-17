@@ -1,0 +1,144 @@
+================================================================================
+STEP 2 — SECTION 2: MULTI-SOURCE FEEDBACK ARCHITECTURE
+Submission Prompt 2
+Northbridge Solutions — Operations & Client Services (n=75, 10 managers)
+Prepared for: Dana Reyes, VP of Operations
+================================================================================
+
+
+--------------------------------------------------------------------------------
+2A. INTEGRATION DESIGN — DATA FLOW AND POWER BI REPORTING LAYER
+--------------------------------------------------------------------------------
+
+Tool 1 — 15Five:
+15Five contributes the two feedback-activity measures: check-in frequency (completed manager check-ins per month — currently ranging from 1 to 4 across the 10 managers) and the 15Five pulse score (0–100), which captures how the team experiences those interactions. Check-ins and pulse items are collected weekly and rolled up to a monthly figure per manager. The data flows into Power BI through the native 15Five connector on a scheduled dataflow (REST API export as fallback), refreshing nightly and keyed on manager ID. Because these figures describe the manager’s own activity rather than an aggregation of employee records, they are reported at individual-manager resolution.
+
+Tool 2 — Microsoft Teams (via Viva Insights):
+Microsoft Teams, surfaced through Viva Insights, contributes the passive behavioural layer that neither survey tool can see: manager 1:1 time (hrs/person/week), collaboration hours after 6 PM, meeting hours per week, weekly focus time, and internal network connections. These are derived from calendar and collaboration telemetry, so they carry no survey burden and cannot be gamed by response behaviour. Data flows into Power BI via the native Viva Insights connector as pre-aggregated group-level extracts on Viva’s monthly cadence, joined to the same manager-group key. One constraint governs this feed: Viva enforces a minimum group size of 10, and with 75 employees across 10 managers the average span is 7.5, so most single-manager teams will be suppressed. The architecture therefore maps managers into reporting clusters of 10 or more for the Viva layer, and any tile that cannot meet the threshold is masked rather than estimated.
+
+Tool 3 — Cultivate:
+Cultivate contributes valence — the tone and character of manager communication, derived by natural-language analysis of the manager’s written messages in Teams and email. It yields the percentage of communications registering as positive (currently 31% to 91% across the 10 managers) together with supporting tone attributes such as the ratio of recognition to correction and the balance of inquiring versus directive language. Cultivate exports on a scheduled monthly basis to a secured storage landing zone, from which a Power BI dataflow ingests and joins it on manager ID. Like 15Five, it measures the manager’s own outbound behaviour, so it is reportable at individual-manager resolution.
+
+Unified Power BI reporting layer:
+The three feeds are combined in a star schema built on a single conformed Manager dimension table (manager ID, reporting cluster, team size, business unit, tenure) joined to three monthly fact tables — 15Five, Viva Insights, and Cultivate — on manager ID plus month, so every visual is sliceable by the same key. Refresh cadence is nightly incremental for 15Five and Cultivate and monthly for Viva Insights, matching each source’s native aggregation period; the dashboard displays a last-refreshed timestamp per feed so no one reads a stale Viva tile as current. Access is governed by Power BI row-level security: the HR Business Partner and Dana Reyes, VP of Operations, see all 10 managers by name; the Director of Operations sees their own span; each individual manager sees only their own tile plus the anonymised department distribution, so they can locate themselves against the spread without identifying peers. No individual employee record is exposed at any access level. One caution is built into the model: in the current snapshot the three feedback measures correlate almost perfectly (check-in frequency to sentiment r ≈ 0.95; pulse to sentiment r ≈ 0.99), so the dashboard labels 15Five and Cultivate as one feedback signal and Viva as the genuinely independent behavioural signal, preventing the appearance of triangulation where none exists.
+
+Primary visualization:
+The primary visual is a quadrant scatter plot of feedback frequency against valence, one bubble per manager. The X-axis is 15Five check-in frequency (check-ins per month, 0–5); the Y-axis is Cultivate sentiment (% positive, 0–100%); bubble size is team headcount; and bubble colour is the 15Five pulse score on a diverging scale (red below 65, amber 65–74, green 75 and above). Reference lines are drawn at 3 check-ins per month and at 60% positive sentiment, dividing the plot into four quadrants that map directly onto the feedback archetypes: high frequency with high valence is the Coach quadrant (Rivera, Patel, Nguyen, Torres); low frequency with low valence is where the Avoiders and the Critic sit (Okonkwo, Delgado, Castillo); high frequency with low valence would be a Critic operating at volume — currently empty and the most damaging quadrant if it ever fills; and the extreme top-right, above 90% positive with a recognition-to-correction ratio over 10:1, is flagged as the Cheerleader watch zone (Harmon). A concerning pattern is any manager in the lower-left quadrant, which currently holds 3 of 10 managers. This chart type was chosen deliberately over a ranked bar chart: sorting managers by pulse score alone would place Harmon (88) at the top and imply that maximum positivity is the target, when the two-axis view shows Harmon’s 91% sentiment is itself an outlier worth examining.
+
+
+--------------------------------------------------------------------------------
+2B. MONTHLY MANAGER SUMMARY
+--------------------------------------------------------------------------------
+
+Metrics included in the monthly summary:
+Six metrics appear on each manager’s monthly one-pager: from 15Five, check-in frequency (check-ins/month) and pulse score (0–100); from Cultivate, sentiment (% positive) and the recognition-to-correction ratio; and from Viva Insights, manager 1:1 time (hrs/person/week) and the team’s collaboration hours after 6 PM (hrs/person/week), the latter carried over from the Section 1 intervention. Each metric is shown as the current month, the prior three months as a sparkline, and the department median for context.
+
+Flagging thresholds:
+Thresholds are fixed numeric values, applied identically to all 10 managers and stated in the table below. Where a Viva Insights metric cannot meet the minimum group size of 10, the cell displays “suppressed — reported at cluster level” rather than a flag.
+
+  15Five check-in frequency (check-ins/month)
+      Threshold : Below 3 per month = Yellow; 1 or fewer per month = Red
+      Flag      : Yellow / Red
+
+  15Five pulse score (0–100)
+      Threshold : Below 75 = Yellow; below 65 = Red
+      Flag      : Yellow / Red
+
+  Cultivate sentiment (% positive)
+      Threshold : Below 60% = Yellow; below 45% = Red
+      Flag      : Yellow / Red
+
+  Cultivate recognition-to-correction ratio
+      Threshold : Above 90% positive sentiment combined with a ratio above 10:1 = Yellow (praise-only watch)
+      Flag      : Yellow
+
+  Viva Insights manager 1:1 time (hrs/person/week)
+      Threshold : Below 0.5 = Yellow; below 0.25 = Red
+      Flag      : Yellow / Red
+
+  Viva Insights collaboration hours after 6 PM (team, hrs/person/week)
+      Threshold : Above 3.0 = Yellow; above 4.5 = Red. Reported only where the reporting cluster contains 10 or more employees
+      Flag      : Yellow / Red
+
+
+Delivery method:
+An automated Power BI subscription delivers each manager their own one-page summary by email at 8:00 AM on the first Tuesday of each month, with an embedded link to the live dashboard for drill-down. The HR Business Partner receives the consolidated 10-manager view on the preceding Friday, so that any red flag is understood in context before the manager sees it and can be followed by a conversation rather than an unexplained alert. Any red flag automatically places a 30-minute hold on the HR Business Partner’s and the manager’s calendars within 10 business days of delivery.
+
+
+--------------------------------------------------------------------------------
+2C. ESCALATION CRITERIA
+--------------------------------------------------------------------------------
+
+Escalation threshold 1:
+If 15Five check-in frequency falls to 1 or fewer per month for 2 consecutive months, an alert is triggered. Action: the HR Business Partner schedules a structured coaching conversation with the manager within 10 business days. Alert recipient: HR Business Partner. On the current data this condition would capture Okonkwo and Castillo, both at 1 check-in per month, once a second consecutive month is confirmed.
+
+Escalation threshold 2:
+If Cultivate sentiment falls below 45% positive AND Viva Insights manager 1:1 time falls below 0.5 hours per person per week in the same month, an immediate alert is triggered with no two-month waiting period. This threshold is deliberately built from two genuinely independent sources — natural-language analysis of written communication and calendar telemetry — rather than from two survey metrics, because 15Five pulse and Cultivate sentiment correlate at roughly 0.99 in the current data and would not constitute real corroboration. Action: a joint HR Business Partner and Director of Operations review within 5 business days. On the current sentiment data this condition would put Okonkwo (42%), Delgado (38%) and Castillo (31%) into scope pending their 1:1 time figures.
+
+Alert recipient:
+The HR Business Partner receives every alert as the primary recipient. The Director of Operations, as the managers’ direct supervisor, receives Threshold 2 alerts immediately and Threshold 1 alerts only on a second consecutive trigger. Dana Reyes, VP of Operations, receives a monthly rollup of alert counts and trends rather than individual manager alerts, which preserves executive visibility of the pattern without turning the system into individual surveillance.
+
+Escalation process:
+The HR Business Partner always initiates contact first, within the window specified for the threshold — never the supervisor — so the conversation opens as development rather than discipline. That first conversation is exploratory; within 10 business days of it, a written development plan is agreed naming one target metric, a target value, and a 60-day recheck date. If two consecutive 60-day rechecks show no measurable movement, the Director of Operations joins the third conversation and the matter transitions into the standard performance management process.
+
+
+--------------------------------------------------------------------------------
+2D. MANAGER COACHING NOTE
+--------------------------------------------------------------------------------
+
+Manager selected:
+Castillo.
+
+Feedback archetype:
+Critic.
+
+Data evidence supporting the archetype identification:
+Castillo records 1 check-in per month, the lowest in the department alongside Okonkwo, against a department median of 3.5 and against 4 per month for all four managers carrying the Coach archetype. Castillo’s 15Five pulse score of 55 is the lowest of all 10 managers, 33 points below the highest score and below the 65 at-risk threshold defined in the Viva Insights metric reference. Cultivate sentiment sits at 31% positive, also the lowest of the 10, meaning roughly seven in ten of Castillo’s analysed communications register as neutral or negative in tone. What distinguishes the Critic from the Avoider here is the combination rather than any single figure: Okonkwo and Delgado also give feedback infrequently, but their sentiment sits at 42% and 38%, so Castillo is 7 to 11 points below even the Avoiders. The team therefore hears from Castillo rarely, and when they do, the tone skews corrective — infrequent feedback that is also negative explains the 55 pulse score far better than low frequency alone would.
+
+Coaching conversation opener (3–5 sentences):
+“Castillo, I wanted to spend this time understanding how feedback actually works on your team from your side of it, because you know that far better than any dashboard does. When you think back to the last few times you gave someone on your team feedback, what tends to prompt those conversations — is it something that comes up in the work, something on a schedule, or something else? I’m also curious what a check-in looks like for you in practice: what makes one feel genuinely worth the time, versus one that feels like a box to tick? And if you could change one thing about how feedback is expected to happen in this department, what would you change first?”
+
+
+--------------------------------------------------------------------------------
+SUPPORTING DATA — TAB 2 (FEEDBACK_BY_MANAGER), MONTH 3 SNAPSHOT
+--------------------------------------------------------------------------------
+
+  Manager     Chk   Pulse   Sent   Archetype     Flags under 2B thresholds
+  ------------------------------------------------------------------------------
+  Rivera        4      82     78%   Coach        —
+  Okonkwo       1      61     42%   Avoider      RED chk, RED pulse, RED sent
+  Patel         4      79     81%   Coach        —
+  Sung          3      74     69%   —            YEL pulse
+  Harmon        4      88     91%   Cheerleader  YEL praise-only
+  Delgado       2      58     38%   Avoider      YEL chk, RED pulse, RED sent
+  Nguyen        4      76     72%   Coach        —
+  Castillo      1      55     31%   Critic       RED chk, RED pulse, RED sent
+  Mbeki         3      71     66%   —            YEL pulse
+  Torres        4      84     85%   Coach        —
+
+  Department: mean 3.0 check-ins, 72.8 pulse, 65.3% sentiment
+              median 3.5 check-ins, 75.0 pulse, 70.5% sentiment
+
+  Correlations across the 10 managers:
+      check-ins to sentiment  r = 0.945
+      check-ins to pulse      r = 0.930
+      pulse to sentiment      r = 0.992
+
+  Design consequence: 15Five and Cultivate move together almost perfectly and are
+  therefore treated as ONE feedback signal. Viva Insights behavioural data is the
+  only genuinely independent source, which is why Escalation Threshold 2 pairs
+  Cultivate sentiment with Viva 1:1 time rather than with the 15Five pulse score.
+
+  Quadrant map of the primary visualization:
+      Coach quadrant (>=3 chk, >=60% sent) ...... Rivera, Patel, Nguyen, Torres
+      Cheerleader watch zone (>90% sent) ........ Harmon
+      Unassigned, mid-range ..................... Sung, Mbeki
+      Lower-left / concerning (<3 chk, <60%) .... Okonkwo, Delgado, Castillo
+      Critic-at-volume quadrant (>=3 chk, <60%) . empty (most damaging if filled)
+
+================================================================================
+END OF STEP 2
+Data source: Engagement_Data_Pack.xlsx, Tab 2 (Feedback_by_Manager),
+Tab 4 (Query_Reference), Tab 5 (Important_Information).
+All data is synthetic and created for instructional purposes only.
+================================================================================

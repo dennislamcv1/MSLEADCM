@@ -1,0 +1,102 @@
+================================================================================
+STEP 3 — SECTION 3: VIVA INSIGHTS QUERY AND DASHBOARD SPECIFICATION
+Submission Prompt 3
+Northbridge Solutions — Operations & Client Services (n=75, 10 managers)
+Prepared for: Dana Reyes, VP of Operations
+================================================================================
+
+
+--------------------------------------------------------------------------------
+3A. BUSINESS QUESTION
+--------------------------------------------------------------------------------
+
+Targeted business question:
+Which manager-led reporting clusters within the Operations & Client Services department recorded average collaboration hours after 6 PM above the 3.0-hour burnout-signal threshold in each of Months 1 through 3 of the current quarter, and is the department-wide rise from 2.1 to 4.8 hours concentrated in a small number of clusters or distributed evenly across all of them?
+
+
+--------------------------------------------------------------------------------
+3B. QUERY PARAMETERS
+--------------------------------------------------------------------------------
+
+Metric(s) selected:
+Three metrics from Tab 4 (Query_Reference) are included, forming a diagnostic chain from cause to effect: Collaboration hours after 6 PM as the dependent variable, Meeting hours per week to separate calendar crowding from workload pressure, and Weekly focus time to confirm the mechanism. Rationales are stated in the table below.
+
+  1. Collaboration hours after 6 PM (hrs/person/week)
+      Rationale: The dependent variable. This is the metric named in the Section 1 SMART target and the one whose 3.0-hour burnout-signal threshold the department breached in Month 2 and now exceeds by 60%. The query must measure the exact quantity the intervention is accountable for, segmented to show where the department-wide figure comes from.
+
+  2. Meeting hours per week (hrs/person/week)
+      Rationale: Separates cause from symptom. A cluster above the 18-hour high-load threshold with high evening collaboration is experiencing calendar crowding — daytime is consumed by meetings and work displaces into the evening. A cluster with a normal meeting load but high evening collaboration is experiencing workload or client-demand pressure instead. The two require different interventions, and only this metric distinguishes them.
+
+  3. Weekly focus time (hrs/person/week)
+      Rationale: Confirms the mechanism. Tab 4 defines focus time as uninterrupted blocks of two or more hours; if focus time falls below the 12-hour concerning threshold in the same clusters where evening collaboration rises, the evening hours are compensating for lost daytime capacity rather than reflecting a preference for late working. This distinction determines whether the intervention should protect daytime time or reduce total workload.
+
+Time period:
+Months 1 through 3 of the current quarter, drawn as a rolling 13-week window and reported as three discrete monthly aggregates rather than a single averaged figure. Three points are the minimum needed to distinguish a one-month spike from a sustained trend, and the slope between them is the part of the answer that matters. This window also establishes the pre-intervention baseline against which the Section 1 SMART target (4.8 to 2.5 hours within 60 days) will be measured, and it matches the monthly cadence at which Viva Insights natively aggregates group-level data.
+
+Group-by dimension:
+Manager, aggregated into reporting clusters of 10 or more employees where an individual manager's span falls below the Viva Insights minimum group size (see Tab 5, Important_Information, which lists the available group-by dimensions). Manager is the correct choice because the Tab 2 data already demonstrates that practice varies sharply at this level — check-in frequency ranges from 1 to 4 per month and Cultivate sentiment from 31% to 91% across the 10 managers — and because every cluster maps to named managers who can actually act on the finding, which a location or tenure cut would not provide.
+
+
+--------------------------------------------------------------------------------
+3C. POWER BI DASHBOARD DESCRIPTION
+--------------------------------------------------------------------------------
+
+Chart type:
+A multi-series line chart — one line per manager-led reporting cluster — overlaid with a bold department-average line and a dashed horizontal reference line at the 3.0-hour burnout threshold. A line chart is chosen over a bar or column chart because the business question is about trajectory and dispersion over three months, and slope is what a line encodes best.
+
+Axes / Dimensions:
+The chart plots time against after-hours collaboration load, with cluster identity carried by colour, as detailed below.
+
+X-axis: Time — Month 1, Month 2, and Month 3 of the current quarter, shown as three discrete monthly aggregation points ordered left to right.
+
+Y-axis: Collaboration hours after 6 PM, expressed as average hours per person per week, on a fixed scale of 0 to 6 hours so that the 3.0-hour threshold sits at the midpoint and both breach and remaining headroom are visible without rescaling between refreshes.
+
+Color / additional dimension (if applicable): One colour per manager-led reporting cluster. The department average is drawn as a heavier black line and the 3.0-hour burnout-signal threshold as a dashed red horizontal reference line; no other visual variable is encoded, deliberately, so that the threshold crossing remains the most salient feature of the chart. Hovering a point surfaces that cluster's meeting hours per week and weekly focus time for the same month, so the diagnostic pair can be read without leaving the visual.
+
+Definition of a "concerning" pattern:
+A concerning pattern is any cluster line that crosses above the 3.0-hour dashed threshold and remains above it for two or more consecutive months while still sloping upward between Month 2 and Month 3 — the profile the department as a whole currently shows (2.1, then 3.4, then 4.8 hours). The shape of the concern matters as much as the breach. If six or more of the ten clusters sit above 3.0 hours by Month 3 and the lines rise in near-parallel, the driver is structural — departmental meeting load, client service-level expectations, or staffing — and no individual manager can correct it, so a department-wide change is required. If instead two or three lines spike well above a flat majority, the driver is team-level practice and is addressable through targeted coaching under the Section 2 escalation process. A secondary concerning signal is any cluster where after-6 PM collaboration rises in the same month that weekly focus time falls below 12 hours, which confirms that evening hours are compensating for daytime capacity that has been lost rather than reflecting individual working preference.
+
+Decision this visualization supports:
+This chart allows the VP of Operations to decide whether Protected Evenings should be deployed as a department-wide structural change or targeted at the specific manager-led clusters driving the increase, and at the 60-day mark whether the 4.8-to-2.5-hour SMART target is being met across all teams or only some of them.
+
+
+--------------------------------------------------------------------------------
+3D. PRIVACY NOTE
+--------------------------------------------------------------------------------
+
+Viva Insights surfaces aggregate, group-level data only. Individual employee data is never exposed to managers, HR, or administrators, and no value returned by this query can be traced back to a named person. Microsoft enforces a minimum group size of 10 for any reported metric, so every sub-group in the selected group-by dimension must contain at least 10 employees before a figure is returned; groups below that size are suppressed or masked at source, and Viva returns an empty result rather than a partial or estimated value. This constraint is material to this particular query: with 75 employees across 10 managers the average span of control is 7.5, so most single-manager teams fall below the minimum and would be suppressed if Manager were used as a raw dimension. The query therefore groups managers into reporting clusters of 10 or more employees before aggregation, and any cluster still falling short is rolled into the department-level figure rather than reported separately.
+
+
+--------------------------------------------------------------------------------
+SUPPORTING REFERENCE — TAB 4 THRESHOLDS USED IN THIS SPECIFICATION
+--------------------------------------------------------------------------------
+
+  Metric                          Unit                  Threshold used      Dept Month 3
+  --------------------------------------------------------------------------------------
+  Collaboration hours after 6 PM  hrs/person/week       >3.0 = burnout      4.8  (BREACH)
+  Meeting hours per week          hrs/person/week       >18 = high load     20.3 (BREACH)
+                                                        >22 = severe
+  Weekly focus time               hrs/person/week       <12 = concerning    11.1 (BREACH)
+                                                        <8  = critical
+
+  Group-by dimension selected: Manager (clustered to n>=10)
+  Available dimensions per Tab 5: Manager | Business Unit/Department |
+      Role Type/Job Level | Tenure Band | Location
+
+  NOTE ON THE TEMPLATE: Section 3B of the Strategy Brief Template directs the
+  learner to "choose from the options in Tab 4." The group-by dimensions are
+  actually listed in Tab 5 (Important_Information); Tab 4 (Query_Reference)
+  lists metrics. This specification uses Tab 4 for metrics and Tab 5 for the
+  dimension, which is what the data pack actually supports.
+
+  PRIVACY ARITHMETIC: 75 employees / 10 managers = 7.5 average span of control.
+  Most single-manager teams therefore fall below the Viva minimum group size of
+  10 and would be suppressed. Clustering to n>=10 is not optional here — it is
+  the only way this query returns data at manager resolution.
+
+================================================================================
+END OF STEP 3
+Data source: Engagement_Data_Pack.xlsx, Tab 1 (Viva_3Month),
+Tab 4 (Query_Reference), Tab 5 (Important_Information).
+All data is synthetic and created for instructional purposes only.
+================================================================================

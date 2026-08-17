@@ -1,0 +1,82 @@
+================================================================================
+STEP 1 — SECTION 1: ENGAGEMENT INTERVENTION BRIEF
+Submission Prompt 1
+Northbridge Solutions — Operations & Client Services (n=75, 10 managers)
+Prepared for: Dana Reyes, VP of Operations
+================================================================================
+
+
+--------------------------------------------------------------------------------
+1A. TOP BURNOUT DRIVER IDENTIFICATION
+--------------------------------------------------------------------------------
+
+Metric name:
+Collaboration hours after 6 PM (average hours per person per week, department-wide, n=75).
+
+Three-month trend (quantified):
+This metric increased from 2.1 hours per person per week in Month 1 to 3.4 hours in Month 2 to 4.8 hours in Month 3 — a total increase of 2.7 hours per person per week, or 129%, over the quarter. The increase is also accelerating rather than levelling off: the metric added 1.3 hours between Month 1 and Month 2, then a further 1.4 hours between Month 2 and Month 3.
+
+Benchmark threshold exceeded:
+The Viva Insights benchmark for this metric is greater than 3.0 hours per person per week = burnout signal. The department crossed that threshold in Month 2 at 3.4 hours and reached 4.8 hours in Month 3 — 1.8 hours, or 60%, above the threshold. The department has now been in breach for two consecutive months.
+
+Rationale for prioritization:
+Of the five metrics tracked, after-6 PM collaboration shows by far the steepest rate of change (+129% over the quarter, compared with +47% for after-hours email, +10% for meeting hours, and −22% for weekly focus time) and sits furthest above its own benchmark in relative terms (60% above, compared with 40% for after-hours email and 13% for meeting load). It is also the broadest of the three burnout-related signals: the Viva Insights metric reference defines it as collaboration in any channel — email, Teams chat, and meetings — after 6 PM, which means the 28% after-hours email figure and the 3.1-hour decline in focus time are largely downstream expressions of the same underlying behaviour. Prioritising it therefore has the widest corrective reach; after-hours email activity (19% → 28%) is the close runner-up and will be tracked as a secondary indicator.
+
+Supporting comparison (Tab 1, Viva_3Month):
+
+  Metric                            M1      M2      M3     Change    Threshold      Status
+  ------------------------------------------------------------------------------------------
+  Collab. hours after 6 PM         2.1     3.4     4.8     +129%     >3 hrs         60% OVER
+  After-hours email activity        19%     24%     28%      +47%     >20%           40% OVER
+  Meeting hours per week           18.4    19.1    20.3      +10%     >18 hrs        13% OVER
+  Weekly focus time (hrs)          14.2    12.8    11.1      -22%     <12 hrs       7.5% UNDER
+  Internal network connections      9.2     8.7     8.1      -12%     <8             not breached
+
+
+--------------------------------------------------------------------------------
+1B. TARGETED INTERVENTION DESIGN
+--------------------------------------------------------------------------------
+
+Intervention name / title:
+Protected Evenings — After-Hours Collaboration Reset.
+
+Description:
+Beginning immediately after leadership approval, all 10 Operations & Client Services managers will establish and publish a single team collaboration window of 8:30 AM to 6:00 PM, enable delayed delivery in Outlook and Teams so that any message composed after 6 PM is scheduled to send the next working morning, and audit every recurring meeting that ends after 5:00 PM — moving it inside the window or cancelling it. Because this is a client-facing department, the calendar changes are paired with a named weekly client-escalation rota: one designated responder per team absorbs genuine after-hours client demand so the whole team is no longer reachable by default. Managers are the primary lever, so the HR Business Partner will report manager-group after-6 PM collaboration hours back to each manager monthly — staff mirror the evening behaviour their manager models. This addresses the driver directly, because the metric counts collaboration in any channel after 6 PM and the protocol removes the three things that generate it: late meetings, reflexive evening messaging, and undifferentiated client availability.
+
+Named owner:
+HR Business Partner — program owner, accountable for rollout, monthly manager reporting, and sustainment. All 10 Operations & Client Services managers are accountable for execution within their own teams, and Dana Reyes, VP of Operations, is the executive sponsor.
+
+Deadline:
+Within 60 days of leadership approval. Protocol published and all 10 manager briefings complete within 14 days; delayed-delivery settings and client-escalation rotas live across all teams within 30 days; first full measurement taken at day 60.
+
+SMART target:
+Reduce average collaboration hours after 6 PM in the Operations & Client Services department from 4.8 hours per person per week (Month 3 baseline) to 2.5 hours per person per week or below within 60 days, returning the department below the 3.0-hour burnout-signal threshold. This target is calibrated against the No-Meeting Friday pilot, in which the same metric fell from 4.1 to 2.4 hours (−41%) in four weeks. After-hours email activity (28% → below 20% of employees) will be tracked as a secondary confirming indicator.
+
+
+--------------------------------------------------------------------------------
+1C. PULSE SURVEY PLAN
+--------------------------------------------------------------------------------
+
+Survey purpose:
+This pulse survey measures whether employees are able to genuinely disconnect after 6 PM and whether the perceived expectation of evening availability is decreasing — providing the self-reported counterpart to the behavioural after-6 PM collaboration data captured passively in Viva Insights.
+
+Survey questions (2-3):
+
+Question 1 (1–5 scale): “In the past month, I have been able to stop working after 6 PM without worrying that I would fall behind or let a client down.” (1 = strongly disagree, 5 = strongly agree)
+
+Question 2 (1–5 scale): “My manager’s own communication habits make it clear that I am not expected to respond to messages after 6 PM.” (1 = strongly disagree, 5 = strongly agree)
+
+Question 3 (open-ended, optional): “If you worked after 6 PM in the past two weeks, what was the main driver — for example, a client deadline, daytime meeting load, volume of work, or personal preference? Please describe in one or two sentences.”
+
+Cadence:
+Quarterly, administered in the final week of each quarter: March, June, September, and December. A baseline administration will be run in the launch month so that the first quarterly result has a true comparison point.
+
+Method for calculating quarter-over-quarter improvement:
+Questions 1 and 2 are the tracked items. For each, two figures are calculated at department level every quarter: the mean score on the 1–5 scale, and the favourable rate — the percentage of respondents answering 4 or 5. Quarter-over-quarter improvement is the current quarter’s figure minus the prior quarter’s. Meaningful improvement is defined as an increase of at least 0.5 points in the Question 1 mean, or an increase of at least 10 percentage points in the Question 1 favourable rate. Each survey result is read alongside the Viva Insights after-6 PM collaboration figure for the same quarter, and improvement counts as real only when the survey score rises and the Viva metric falls — this guards against sentiment improving while behaviour does not. Results are reported at department level, and by manager group only where a group contains at least 10 respondents (consistent with the Viva Insights minimum-group-size rule); smaller groups are rolled up. Question 3 responses are coded into driver categories each quarter and tracked for a shift in the dominant reported cause.
+
+================================================================================
+END OF STEP 1
+Data source: Engagement_Data_Pack.xlsx, Tab 1 (Viva_3Month), Tab 3 (Pilot_Pre_Post),
+Tab 4 (Query_Reference), Tab 5 (Important_Information).
+All data is synthetic and created for instructional purposes only.
+================================================================================
