@@ -1,0 +1,18 @@
+QUESTION 2 — HOW I USED THE ENGAGEMENT DATA SIGNALS
+Dennis | Meridian Consulting Group | 16 August 2026
+
+The engagement platform's finding that after-hours collaboration was highest
+among lower-readiness team members is what drove my pairing of Asha as mentor
+to Alex. Alex carries the heaviest sustained after-hours signal on the team in
+an interrupt-driven ops queue, while Asha's own data is the healthiest — roughly
+15 hours of focus time a week and under 2 hours after-hours on comparable client
+load — which told me her triage discipline was demonstrated behaviour rather
+than assumed seniority. I chose her on that evidence because she can show Alex a
+real calendar and a real triage routine on the same work, and I set his charter
+goal directly from the data: a 30% reduction in after-hours collaboration within
+90 days while holding SLA on the queue. The same signal set Alex's coaching
+stance to Directing rather than Coaching, since prescriptive triage rules have
+to exist before self-direction is realistic at his readiness level. Separately,
+the low focus-time signal drove the team-level rotating first-responder duty,
+because the data showed interruption load concentrating on whoever answered
+fastest rather than distributing across the team.
